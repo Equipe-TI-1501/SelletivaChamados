@@ -1,0 +1,40 @@
+{
+  "name": "@selletiva/chamados-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API da Central de Chamados Selletiva (Node.js + Express + SQL Server)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch-path=src src/server.js",
+    "start": "node src/server.js",
+    "start:hml": "node src/server.js --env=homologacao",
+    "start:prd": "node src/server.js --env=producao",
+    "db:criar": "node src/db/cli.js criar",
+    "db:migrate": "node src/db/cli.js migrar",
+    "db:status": "node src/db/cli.js status",
+    "db:seed": "node src/db/cli.js seed",
+    "db:seed:demo": "node src/db/cli.js seed-demo",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mssql": "^12.8.4",
+    "multer": "^2.5.0",
+    "pdfkit": "^0.21.0",
+    "uuid": "^11.1.1",
+    "zod": "^4.6.7"
+  },
+  "optionalDependencies": {
+    "msnodesqlv8": "^6.3.0"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}

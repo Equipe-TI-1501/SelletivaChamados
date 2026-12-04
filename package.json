@@ -1,0 +1,32 @@
+{
+  "name": "selletiva-central-de-chamados",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Central de Chamados Selletiva — MVP (Versão 1). Substitui o controle manual WTI → Planner mantendo o fluxo de e-mail chamados@wticorp.com.br.",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c red,gray \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "start:hml": "npm run start:hml -w backend",
+    "start:prd": "npm run start:prd -w backend",
+    "test": "npm test -w backend",
+    "db:criar": "npm run db:criar -w backend",
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:status": "npm run db:status -w backend",
+    "db:seed": "npm run db:seed -w backend",
+    "db:seed:demo": "npm run db:seed:demo -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  }
+}

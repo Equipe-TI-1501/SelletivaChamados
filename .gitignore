@@ -1,0 +1,20 @@
+# Dependências e builds
+node_modules/
+frontend/dist/
+
+# Dados locais gerados pela aplicação
+backend/uploads/
+backend/tmp/
+
+# Arquivos de ambiente com segredos (somente os *.example vão para o Git)
+backend/.env
+backend/.env.desenvolvimento
+backend/.env.homologacao
+backend/.env.producao
+
+# Diversos
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
