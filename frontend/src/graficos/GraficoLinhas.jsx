@@ -87,13 +87,13 @@ export default function GraficoLinhas({ rotulos, series, rotuloLongo = (r) => r,
           <svg width={largura} height={ALTURA} aria-hidden="true" className="grafico-svg">
             {marcas.map((m) => (
               <g key={m}>
-                {m > 0 && <line x1={esquerda} x2={esquerda + larguraPlot} y1={yDe(m)} y2={yDe(m)} stroke={TINTA.grade} strokeWidth={1} shapeRendering="crispEdges" />}
+                {m > 0 && <line x1={esquerda} x2={esquerda + larguraPlot} y1={yDe(m)} y2={yDe(m)} style={{ stroke: TINTA.grade }} strokeWidth={1} shapeRendering="crispEdges" />}
                 <text x={esquerda - 8} y={yDe(m) + 4} textAnchor="end" className="eixo-texto">
                   {numero(m)}
                 </text>
               </g>
             ))}
-            <line x1={esquerda} x2={esquerda + larguraPlot} y1={yDe(0)} y2={yDe(0)} stroke={TINTA.base} strokeWidth={1} shapeRendering="crispEdges" />
+            <line x1={esquerda} x2={esquerda + larguraPlot} y1={yDe(0)} y2={yDe(0)} style={{ stroke: TINTA.base }} strokeWidth={1} shapeRendering="crispEdges" />
 
             {rotulos.map((r, i) => {
               if ((n - 1 - i) % passoX !== 0) return null;
@@ -106,15 +106,15 @@ export default function GraficoLinhas({ rotulos, series, rotuloLongo = (r) => r,
               );
             })}
 
-            {indice !== null && <line x1={xDe(indice)} x2={xDe(indice)} y1={TOPO} y2={yDe(0)} stroke={TINTA.secundaria} strokeWidth={1} shapeRendering="crispEdges" />}
+            {indice !== null && <line x1={xDe(indice)} x2={xDe(indice)} y1={TOPO} y2={yDe(0)} style={{ stroke: TINTA.secundaria }} strokeWidth={1} shapeRendering="crispEdges" />}
 
             {series.map((s) => (
-              <path key={s.chave} d={caminho(s.valores)} fill="none" stroke={s.cor} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+              <path key={s.chave} d={caminho(s.valores)} fill="none" style={{ stroke: s.cor }} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
             ))}
 
             {series.map((s) => {
               const i = indice ?? n - 1;
-              return <circle key={`p-${s.chave}`} cx={xDe(i)} cy={yDe(s.valores[i])} r={4} fill={s.cor} stroke={TINTA.superficie} strokeWidth={2} />;
+              return <circle key={`p-${s.chave}`} cx={xDe(i)} cy={yDe(s.valores[i])} r={4} style={{ fill: s.cor, stroke: TINTA.superficie }} strokeWidth={2} />;
             })}
 
             {mostrarFinais &&

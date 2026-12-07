@@ -18,7 +18,7 @@
   color: #fff;
   background:
     radial-gradient(circle at 85% 12%, rgba(255, 255, 255, 0.1) 0, rgba(255, 255, 255, 0) 42%),
-    linear-gradient(160deg, var(--marca) 0%, var(--marca-escura) 58%, var(--marca-profunda) 100%);
+    var(--acesso-fundo);
 }
 .acesso-logo {
   width: 230px;
@@ -61,7 +61,7 @@
   padding: 32px;
   border: 1px solid var(--borda);
   border-radius: 12px;
-  background: #fff;
+  background: var(--superficie);
   box-shadow: 0 4px 24px rgba(25, 25, 25, 0.06);
 }
 .acesso-cartao h1 {
@@ -77,6 +77,12 @@
   height: 38px;
   width: auto;
   margin-bottom: 20px;
+}
+/* Tema escuro: o logotipo colorido (texto cinza) vira branco para continuar legível */
+@media screen {
+  :root[data-tema='escuro'] .acesso-logo-movel {
+    filter: brightness(0) invert(1);
+  }
 }
 .acesso-links {
   display: flex;
@@ -172,10 +178,10 @@
   padding: 14px;
   border: 1px solid var(--borda);
   border-radius: var(--raio);
-  background: #fff;
+  background: var(--superficie);
 }
 .tabela-chamados {
-  background: #fff;
+  background: var(--superficie);
 }
 .tabela-chamados td {
   vertical-align: middle;
@@ -202,7 +208,7 @@
   padding: 12px;
   border: 1px solid var(--borda-forte);
   border-radius: var(--raio);
-  background: #fff;
+  background: var(--superficie);
   cursor: pointer;
 }
 .opcao-prioridade:hover,
@@ -269,7 +275,7 @@
   padding: 16px;
   border: 2px dashed var(--borda-forte);
   border-radius: var(--raio);
-  background: #fcfbfb;
+  background: var(--superficie-suave);
   color: var(--texto-suave);
   cursor: pointer;
 }
@@ -300,7 +306,7 @@
   gap: 6px;
   padding: 6px 12px;
   border: 1px solid var(--borda-forte);
-  background: #fff;
+  background: var(--superficie);
 }
 .anexos-compacto .zona-anexos > span {
   font-size: 13px;
@@ -435,19 +441,19 @@
   border-radius: 999px;
 }
 .medidor-normal {
-  background: #cce3fd;
+  background: var(--medidor-normal);
 }
 .medidor-normal > span {
   background: #257de0;
 }
 .medidor-alerta {
-  background: #fde9b5;
+  background: var(--medidor-alerta);
 }
 .medidor-alerta > span {
   background: #fbb315;
 }
 .medidor-critico {
-  background: #f8d4d4;
+  background: var(--medidor-critico);
 }
 .medidor-critico > span {
   background: #dc3c3d;
@@ -497,21 +503,21 @@
   flex: 1;
   min-width: 0;
   padding: 10px 14px;
-  border: 1px solid #ebe8e7;
+  border: 1px solid var(--neutro-forte);
   border-radius: 0 10px 10px 10px;
-  background: #f7f6f5;
+  background: var(--superficie-recuo);
 }
 .mensagem-equipe .mensagem-corpo {
-  border-color: #ead4d1;
-  background: #fff;
+  border-color: var(--marca-borda);
+  background: var(--superficie);
 }
 .mensagem-abertura .mensagem-corpo {
   border-color: var(--borda);
-  background: #fff;
+  background: var(--superficie);
 }
 .mensagem-interna .mensagem-corpo {
-  border: 1px dashed #d9a400;
-  background: #fff9e6;
+  border: 1px dashed var(--interno-borda);
+  background: var(--interno-fundo);
 }
 .mensagem-cabecalho {
   display: flex;
@@ -544,8 +550,8 @@
   border-top: 1px solid var(--borda);
 }
 .compositor-interno textarea {
-  border-color: #d9a400;
-  background: #fffbea;
+  border-color: var(--interno-borda);
+  background: var(--interno-fundo);
 }
 .compositor-rodape {
   display: flex;
@@ -594,7 +600,7 @@
   top: 16px;
   bottom: 0;
   width: 2px;
-  background: #ebe8e7;
+  background: var(--neutro-forte);
 }
 .historico-item:last-child::before {
   display: none;
@@ -609,7 +615,7 @@
   background: var(--marca);
 }
 .historico-item.interno .historico-ponto {
-  background: #d9a400;
+  background: var(--interno-borda);
 }
 .historico-item p {
   display: flex;
@@ -638,8 +644,8 @@
   width: 100%;
   padding: 14px 18px;
   border: 0;
-  border-bottom: 1px solid #f1efee;
-  background: #fff;
+  border-bottom: 1px solid var(--linha);
+  background: var(--superficie);
   text-align: left;
   cursor: pointer;
 }
@@ -660,11 +666,11 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #f1efee;
+  background: var(--neutro);
   color: var(--cinza-marca);
 }
 .nao-lida .notificacao-icone {
-  background: #fff;
+  background: var(--superficie);
   color: var(--marca);
 }
 .notificacao-texto {
@@ -754,7 +760,7 @@
   padding: 16px;
   border: 1px solid var(--borda);
   border-radius: var(--raio);
-  background: #fff;
+  background: var(--superficie);
   color: var(--texto);
   text-decoration: none;
   transition:
@@ -833,7 +839,7 @@
   padding: 12px 14px;
   border: 1px solid var(--borda);
   border-radius: var(--raio);
-  background: #fcfbfb;
+  background: var(--superficie-suave);
 }
 .regra-condicao {
   display: flex;
@@ -917,7 +923,7 @@
 .senha-temporaria code {
   padding: 6px 12px;
   border: 1px solid var(--borda);
-  background: #fff;
+  background: var(--superficie);
   font-size: 18px;
   letter-spacing: 0.06em;
 }
@@ -990,7 +996,7 @@
   align-items: center;
   gap: 8px;
   padding: 6px 10px;
-  border-bottom: 1px solid #f1efee;
+  border-bottom: 1px solid var(--linha);
   font-size: 14px;
 }
 .lista-feriados li:last-child {
@@ -1025,6 +1031,6 @@
 .resumo-fila li {
   padding: 3px 10px;
   border-radius: 999px;
-  background: #f1efee;
+  background: var(--neutro);
   font-size: 13px;
 }

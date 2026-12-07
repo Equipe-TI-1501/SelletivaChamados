@@ -380,7 +380,7 @@ export default function Painel() {
               <BarrasEmpilhadas linhas={paraPilhas(dados.porDepartamento)} series={PROGRESSO} aoEscolher={(l) => alterar({ departamentoId: l.chave, categoriaId: '', responsavelId: '' })} />
             </CartaoGrafico>
 
-            <CartaoGrafico titulo="Por prioridade" subtitulo="Da mais urgente para a mais baixa (tom mais escuro = mais urgente). Clique para filtrar." tabela={<TabelaMetricas grupos={dados.porPrioridade} primeira="Prioridade" />}>
+            <CartaoGrafico titulo="Por prioridade" subtitulo="Da mais urgente para a mais baixa (tom mais intenso = mais urgente). Clique para filtrar." tabela={<TabelaMetricas grupos={dados.porPrioridade} primeira="Prioridade" />}>
               <BarrasHorizontais
                 dobrar={false}
                 itens={dados.porPrioridade.map((g) => ({ chave: g.chave, rotulo: g.rotulo, valor: g.total, cor: RAMPA_PRIORIDADE[g.chave], detalhes: detalhesDoGrupo(g) }))}

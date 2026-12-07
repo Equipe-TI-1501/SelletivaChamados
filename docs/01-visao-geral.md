@@ -60,4 +60,4 @@ stateDiagram-v2
 
 - Ler de volta as respostas e os números de chamado da WTI. O número do chamado na WTI é informado pela equipe na tela do chamado.
 - Aplicativo móvel nativo: o portal é responsivo e funciona no navegador do celular.
-- Modo escuro, pesquisa de satisfação, base de conhecimento e automações por regra, como atribuição automática. São candidatos para as próximas versões.
+- Pesquisa de satisfação, base de conhecimento e automações por regra, como atribuição automática. São candidatos para as próximas versões.

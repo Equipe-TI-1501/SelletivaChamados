@@ -144,6 +144,37 @@ Guia criado: [13 — Testes com colegas via Tailscale](13-testes-com-tailscale.m
   - o `npm run dev` completo funcionou de ponta a ponta (portal → API → banco);
   - os 40 testes unitários passam.
 
+## 06/12/2026 — Tema escuro
+
+**Pedido:** tema escuro em toda a aplicação, com botão de sol/lua no topo, perto do perfil. A escolha fica salva no navegador, e o padrão é o tema claro.
+
+**Abordagem:**
+
+- **Cores só em variáveis.** As cores fixas espalhadas pelos estilos (cerca de 90 valores em `base.css`, `telas.css` e `graficos.css`) viraram variáveis CSS com o mesmo valor de antes. O tema claro continua igual.
+- **Tema escuro sem regras duplicadas.** O tema escuro é um único bloco, `:root[data-tema='escuro']`, que troca os valores das variáveis. Nenhum componente React precisou saber o tema.
+- **Gráficos:** as cores de dados em `cores.js` passaram a apontar para variáveis CSS. Por isso os gráficos mudam de tema sem recalcular nada. No gráfico de linhas, as cores saíram dos atributos `fill`/`stroke`, que não aceitam `var()`, e foram para `style`.
+- **Botão e persistência:**
+  - `src/tema.js` cuida do botão e grava a escolha no `localStorage`;
+  - `public/tema-inicial.js` aplica o tema salvo antes da primeira pintura. É um arquivo externo por causa da CSP.
+- **Impressão:** o tema escuro vale só na tela (`@media screen`), então a impressão sai sempre clara.
+
+**Validação:**
+
+- **Paleta dos gráficos no escuro:** validada com o validador de paletas. O verde claro (`#0AAC23`) se confundia com o vermelho de "Atrasado" para quem tem deuteranopia (ΔE 4,7). Por isso "Concluído" ficou `#008A17` nos dois temas (ΔE 8,2).
+- **Comportamento**, testado com capturas automáticas (Edge/Playwright) num banco temporário com 160 chamados:
+  - na 1ª visita, o tema é claro;
+  - o botão alterna, salva a escolha e troca o rótulo;
+  - o tema escuro já está aplicado ao recarregar;
+  - a impressão sai clara.
+- **Telas:** 12 telas no escuro, em 1440 px e 390 px, mais a tela de login, os menus, o painel do sino, o modal, a dica e o aviso:
+  - nenhum texto abaixo de 4,5:1;
+  - nenhum fundo branco esquecido;
+  - nenhuma rolagem horizontal;
+  - nenhum erro no console.
+- **Correção de texto:** a legenda "Por prioridade" dizia "tom mais escuro = mais urgente", o que não vale no tema escuro. Passou a "tom mais intenso".
+
+Detalhes em [08 — Identidade visual](08-identidade-visual.md#tema-claro-e-tema-escuro).
+
 ## Pendências e próximos passos
 
 | Item | Responsável |
@@ -152,4 +183,4 @@ Guia criado: [13 — Testes com colegas via Tailscale](13-testes-com-tailscale.m
 | Registrar os aplicativos do Entra ID (HML e PRD) e rodar o script do Exchange (caixa monitorada + regra + RBAC) | Administrador do Microsoft 365 |
 | Definir a política de retenção de chamados e anexos (LGPD) | Selletiva |
 | Homologar com o roteiro de [02](02-requisitos.md#roteiro-rápido-de-homologação) | TI + usuários-chave |
-| Candidatos à Versão 2: retorno automático do nº da WTI (se a WTI oferecer integração), pesquisa de satisfação, base de conhecimento, modo escuro | Produto |
+| Candidatos à Versão 2: retorno automático do nº da WTI (se a WTI oferecer integração), pesquisa de satisfação, base de conhecimento | Produto |

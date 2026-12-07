@@ -11,7 +11,9 @@ import {
   KeyRound,
   LogOut,
   Menu,
+  Moon,
   Plug,
+  Sun,
   Tags,
   Ticket,
   UserRound,
@@ -20,6 +22,7 @@ import {
 } from 'lucide-react';
 import { useSessao } from '../sessao.jsx';
 import { PERFIS } from '../formatos.js';
+import { usarTema } from '../tema.js';
 import { Avatar, Carregando } from './ui.jsx';
 import Sino from './Sino.jsx';
 
@@ -29,6 +32,18 @@ function ItemMenu({ para, icone: Icone, children, fim = false }) {
       <Icone size={18} aria-hidden="true" />
       <span>{children}</span>
     </NavLink>
+  );
+}
+
+/** Alterna entre tema claro e escuro: mostra a lua no claro e o sol no escuro (o ícone indica o tema de destino). */
+function BotaoTema() {
+  const { tema, alternar } = usarTema();
+  const escuro = tema === 'escuro';
+  const rotulo = escuro ? 'Usar tema claro' : 'Usar tema escuro';
+  return (
+    <button type="button" className="botao-tema" onClick={alternar} aria-label={rotulo} title={rotulo}>
+      {escuro ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
+    </button>
   );
 }
 
@@ -121,6 +136,7 @@ export default function Layout() {
         )}
         <div className="topo-direita">
           <Sino />
+          <BotaoTema />
           <MenuUsuario />
         </div>
       </header>

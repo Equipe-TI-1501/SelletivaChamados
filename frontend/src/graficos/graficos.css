@@ -1,7 +1,76 @@
 /*
  * Gráficos do painel: marcas finas, grade discreta, texto sempre nas tintas de texto
- * (#191919 / #666666), nunca na cor da série. Superfície branca (#ffffff).
+ * (--grafico-tinta / --grafico-tinta-suave), nunca na cor da série.
+ * Cores de dados por tema (validadas em cores.js): o claro é o padrão; o escuro vale com
+ * data-tema="escuro" no <html>, só na tela (a impressão usa sempre o claro).
  */
+
+:root {
+  --grafico-tinta: #191919;
+  --grafico-tinta-suave: #666666;
+  --grafico-grade: #e7e7e7;
+  --grafico-base: #c2c2c2;
+  --grafico-superficie: var(--superficie);
+
+  --dado-nao-iniciado: #f2a600;
+  --dado-nao-iniciado-tinta: #0b0b0b;
+  --dado-em-andamento: #257de0;
+  --dado-em-andamento-tinta: #ffffff;
+  --dado-atrasado: #ec4647;
+  --dado-atrasado-tinta: #ffffff;
+  --dado-concluido: #008a17;
+  --dado-concluido-tinta: #ffffff;
+  --dado-neutro: #c2c2c2;
+  --dado-neutro-tinta: #0b0b0b;
+  --dado-abertos: #6a4ce2;
+  --dado-barra: #257de0;
+
+  --dado-prioridade-1: #84b9f3;
+  --dado-prioridade-2: #338ced;
+  --dado-prioridade-3: #1b64be;
+  --dado-prioridade-4: #0e3d7e;
+
+  --dado-idade-1: #84b9f3;
+  --dado-idade-2: #519ced;
+  --dado-idade-3: #257de0;
+  --dado-idade-4: #1b64be;
+  --dado-idade-5: #0f4a96;
+}
+
+@media screen {
+  :root[data-tema='escuro'] {
+    --grafico-tinta: #ece9e8;
+    --grafico-tinta-suave: #a29d9b;
+    --grafico-grade: #312d2d;
+    --grafico-base: #4d4747;
+
+    /* Rótulos dentro dos blocos: tinta escura (maior contraste sobre as cores mais claras do escuro) */
+    --dado-nao-iniciado: #d28e05;
+    --dado-nao-iniciado-tinta: #0b0b0b;
+    --dado-em-andamento: #338ced;
+    --dado-em-andamento-tinta: #0b0b0b;
+    --dado-atrasado: #eb6263;
+    --dado-atrasado-tinta: #0b0b0b;
+    --dado-concluido: #008a17;
+    --dado-concluido-tinta: #ffffff;
+    --dado-neutro: #625d5d;
+    --dado-neutro-tinta: #efefef;
+    --dado-abertos: #9887ef;
+    --dado-barra: #338ced;
+
+    /* Rampas ordinais: no escuro, mais claro = mais urgente / mais antigo */
+    --dado-prioridade-1: #1757ac;
+    --dado-prioridade-2: #2370cd;
+    --dado-prioridade-3: #519ced;
+    --dado-prioridade-4: #9dc8f7;
+
+    --dado-idade-1: #1757ac;
+    --dado-idade-2: #2370cd;
+    --dado-idade-3: #338ced;
+    --dado-idade-4: #6aabf1;
+    --dado-idade-5: #9dc8f7;
+  }
+}
 
 .painel > * + * {
   margin-top: 16px;
@@ -43,19 +112,19 @@
   padding: 14px 16px;
   border: 1px solid var(--borda);
   border-radius: var(--raio);
-  background: #fff;
+  background: var(--superficie);
   box-shadow: var(--sombra);
 }
 .indicador-rotulo {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #575656;
+  color: var(--cinza-marca);
   font-size: 13px;
   font-weight: 600;
 }
 .indicador-valor {
-  color: #191919;
+  color: var(--grafico-tinta);
   font-family: var(--fonte-titulo);
   font-size: 28px;
   font-weight: 700;
@@ -63,7 +132,7 @@
   font-variant-numeric: tabular-nums;
 }
 .indicador-detalhe {
-  color: #666666;
+  color: var(--grafico-tinta-suave);
   font-size: 12.5px;
 }
 .indicador-situacao {
@@ -109,7 +178,7 @@
 .cartao-grafico-subtitulo {
   max-width: 72ch;
   margin: 4px 0 0;
-  color: #666666;
+  color: var(--grafico-tinta-suave);
   font-size: 13px;
 }
 .cartao-grafico-acoes {
@@ -124,15 +193,15 @@
   padding: 4px 10px;
   border: 1px solid var(--borda);
   border-radius: 6px;
-  background: #fff;
-  color: #191919;
+  background: var(--superficie);
+  color: var(--grafico-tinta);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
 }
 .botao-alternar:hover,
 .botao-alternar[aria-pressed='true'] {
-  background: #f4f2f1;
+  background: var(--neutro);
 }
 .tabela-grafico-rolagem {
   overflow-x: auto;
@@ -171,7 +240,7 @@
 .grafico-vazio {
   margin: 0;
   padding: 18px 0;
-  color: #666666;
+  color: var(--grafico-tinta-suave);
   font-size: 14px;
 }
 
@@ -183,7 +252,7 @@
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
-  color: #666666;
+  color: var(--grafico-tinta-suave);
   font-size: 13px;
 }
 .grafico > .legenda:first-child {
@@ -195,7 +264,7 @@
   gap: 6px;
 }
 .legenda-valor {
-  color: #191919;
+  color: var(--grafico-tinta);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -237,7 +306,7 @@
   filter: brightness(1.08);
 }
 .segmento:focus-visible {
-  outline: 2px solid #191919;
+  outline: 2px solid var(--grafico-tinta);
   outline-offset: 2px;
 }
 .segmento-rotulo {
@@ -253,7 +322,7 @@
   outline: none;
 }
 .grafico-area:focus-visible {
-  outline: 2px solid #191919;
+  outline: 2px solid var(--grafico-tinta);
   outline-offset: 4px;
 }
 .grafico-svg {
@@ -261,13 +330,13 @@
   overflow: visible;
 }
 .eixo-texto {
-  fill: #666666;
+  fill: var(--grafico-tinta-suave);
   font-family: var(--fonte);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 .rotulo-final {
-  fill: #191919;
+  fill: var(--grafico-tinta);
   font-family: var(--fonte);
   font-size: 12px;
   font-weight: 600;
@@ -301,15 +370,15 @@
 }
 .barra-linha:hover,
 .barra-linha.ativa {
-  background: #f6f4f3;
+  background: var(--realce);
 }
 .barra-linha:focus-visible {
-  outline: 2px solid #191919;
+  outline: 2px solid var(--grafico-tinta);
   outline-offset: 1px;
 }
 .barra-rotulo {
   overflow: hidden;
-  color: #191919;
+  color: var(--grafico-tinta);
   font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -343,7 +412,7 @@
   height: 100%;
 }
 .barra-valor {
-  color: #191919;
+  color: var(--grafico-tinta);
   font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -356,17 +425,17 @@
   z-index: 5;
   min-width: 150px;
   padding: 8px 10px;
-  border: 1px solid #e3e1e0;
+  border: 1px solid var(--borda);
   border-radius: 6px;
-  background: #fff;
-  box-shadow: 0 6px 20px rgba(25, 25, 25, 0.14);
+  background: var(--superficie-elevada);
+  box-shadow: var(--sombra-flutuante);
   font-size: 13px;
   white-space: nowrap;
   pointer-events: none;
 }
 .balao-titulo {
   margin-bottom: 4px;
-  color: #666666;
+  color: var(--grafico-tinta-suave);
   font-size: 12px;
 }
 .balao-linha {
@@ -376,11 +445,11 @@
   line-height: 1.6;
 }
 .balao-linha strong {
-  color: #191919;
+  color: var(--grafico-tinta);
   font-variant-numeric: tabular-nums;
 }
 .balao-linha span:last-child {
-  color: #666666;
+  color: var(--grafico-tinta-suave);
 }
 
 .mini-numeros {
@@ -390,12 +459,12 @@
   margin: 0 0 14px;
 }
 .mini-numeros dt {
-  color: #666666;
+  color: var(--grafico-tinta-suave);
   font-size: 12px;
 }
 .mini-numeros dd {
   margin: 0;
-  color: #191919;
+  color: var(--grafico-tinta);
   font-family: var(--fonte-titulo);
   font-size: 20px;
   font-weight: 700;
